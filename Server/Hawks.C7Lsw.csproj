@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="SPTarkov.Server.Core" HintPath="$(SptRuntime)/SPTarkov.Server.Core.dll" Private="false" />
+    <Reference Include="SPTarkov.Common" HintPath="$(SptRuntime)/SPTarkov.Common.dll" Private="false" />
+    <Reference Include="SPTarkov.DI" HintPath="$(SptRuntime)/SPTarkov.DI.dll" Private="false" />
+    <Reference Include="SemanticVersioning" HintPath="$(SptRuntime)/SemanticVersioning.dll" Private="false" />
+  </ItemGroup>
+</Project>
