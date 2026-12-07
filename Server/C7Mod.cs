@@ -41,9 +41,9 @@ public sealed class C7Mod(CustomItemService customItems, TemplateTable templates
     private static readonly Part[] Parts =
     [
         new("lower", M4, "Colt C7 LSW light machine gun", "C7 LSW",
-            "A Colt Canada C7 light support weapon with a heavy 20-inch barrel, a square handguard and a barrel-mounted bipod.",
-            "Colt Canada C7 LSW 轻机枪", "加拿大柯尔特的 C7 轻型支援武器，配有 20 英寸重型枪管、方形护木及枪管式两脚架。",
-            "Colt C7 LSW 軽機関銃", "Colt CanadaのC7軽支援火器。20インチのヘビーバレル、角形ハンドガード、バレル装着式バイポッドを備える。"),
+            "The Colt C7 LSW is an AR-pattern light machine gun distinguished by its use of hydraulic recoil damping.",
+            "Colt Canada C7 LSW 轻机枪", "柯尔特 C7 LSW 是一款由 AR 系列衍生而来的轻机枪，其独特之处在于采用液压缓冲来缓和后坐冲击。",
+            "Colt C7 LSW 軽機関銃", "コルトC7 LSWはAR系の軽機関銃で、油圧で反動を和らげる点に特徴がある。"),
         new("barrel", ArBarrel, "C7 LSW 5.56x45 20-inch heavy barrel", "C7 20″", "The heavy 20-inch barrel assembly for the C7 LSW.",
             "C7 LSW 5.56×45 20 英寸重型枪管", "C7 LSW 的 20 英寸重型枪管总成。", "C7 LSW 5.56×45 20インチ ヘビーバレル", "C7 LSW用の20インチ・ヘビーバレルアセンブリ。"),
         new("handguard", "5b2cfa535acfc432ff4db7a0", "C7 LSW square handguard", "C7 guard",
