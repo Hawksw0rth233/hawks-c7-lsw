@@ -80,6 +80,8 @@ if (withBackport)
     props.Prefab = props.Prefab! with { Path = stockPrefab };
 }
 var globals = Read<GlobalTable>("globals.json");
+var masteryBefore = globals.Configuration.Mastering.ToDictionary(group => group.Name,
+    group => (Templates: group.Templates.ToArray(), group.Level2, group.Level3));
 var traders = new TradersTable();
 var traderType = typeof(TradersTable).BaseType!.GenericTypeArguments[1];
 var trader = RuntimeHelpers.GetUninitializedObject(traderType);
@@ -104,6 +106,22 @@ Require(preset.Items!.Count == 16, "Incomplete C7 preset");
 var root = preset.Items.Single(item => item.ParentId is null);
 var receiver = templates.Items[root.Template].Properties!;
 var native = templates.Items[donor].Properties!;
+const string rpk16 = "5beed0f50db834001c062b12";
+Require(templates.Items[root.Template].Parent == templates.Items[rpk16].Parent &&
+    receiver.WeapClass == "machinegun" &&
+    templates.Handbook.Items.Single(entry => entry.Id == root.Template).ParentId ==
+    templates.Handbook.Items.Single(entry => entry.Id == rpk16).ParentId, "Incorrect light machine gun classification");
+var groups = globals.Configuration.Mastering;
+Require(groups.Single(group => group.Templates.Contains(root.Template)).Name == "M4",
+    "C7 must share the M4 mastery track");
+foreach (var group in groups)
+{
+    var previousGroup = masteryBefore[group.Name];
+    var expected = group.Name == "M4" ? previousGroup.Templates.Append(root.Template) : previousGroup.Templates;
+    Require(group.Templates.SequenceEqual(expected) && group.Level2 == previousGroup.Level2 &&
+        group.Level3 == previousGroup.Level3, "Unexpected mastery change in " + group.Name);
+}
+Console.WriteLine("Verified machine gun parent, weapon class, handbook category and shared M4 mastery.");
 Require(receiver.Slots!.Any(s => s.Name == "mod_charge_001") == donorProps.Slots!.Any(s => s.Name == "mod_charge_001"),
     "C7 optional charging-handle slot diverges from the loaded M4");
 Require(receiver.BFirerate == 667 && receiver.SingleFireRate == native.SingleFireRate, "Incorrect fire cadence");

@@ -17,6 +17,7 @@ public sealed class C7Mod(CustomItemService customItems, TemplateTable templates
     TradersTable traders, BotTable bots, ISptLogger<C7Mod> logger) : IOnLoad
 {
     private const string M4 = "5447a9cd4bdc2dbd208b4567";
+    private const string Rpk16 = "5beed0f50db834001c062b12";
     internal const string M4Upper = "55d355e64bdc2d962f8b4569";
     private const string ArBarrel = "5d440b9fa4b93601354d480c";
     private const string M4GasBlock = "5ae30e795acfc408fb139a0b";
@@ -108,6 +109,11 @@ public sealed class C7Mod(CustomItemService customItems, TemplateTable templates
             Register(part);
         ConfigureSlots();
         var weapon = templates.Items[PartId("lower")].Properties!;
+        weapon.WeapClass = templates.Items[Rpk16].Properties!.WeapClass;
+        var m4Mastery = globals.Configuration.Mastering.Single(group => group.Templates.Contains(M4));
+        if (!m4Mastery.Templates.Contains(PartId("lower")))
+            m4Mastery.Templates = [.. m4Mastery.Templates, PartId("lower")];
+
         weapon.BFirerate = 667;
         weapon.DefMagType = Magazine;
         weapon.CoolFactorGun *= 1.10;
@@ -140,11 +146,16 @@ public sealed class C7Mod(CustomItemService customItems, TemplateTable templates
     private void Register(Part part)
     {
         var (category, price) = Handbook(part.Donor);
-        var source = templates.Items[part.Donor];
+        var parent = templates.Items[part.Donor].Parent;
+        if (part.Key == "lower")
+        {
+            parent = templates.Items[Rpk16].Parent;
+            category = Handbook(Rpk16).Category;
+        }
         var result = customItems.CreateItemFromClone(new NewItemFromCloneDetails
         {
             ItemTplToClone = part.Donor, NewId = part.Id, NewItemName = "hawks_c7_lsw_" + part.Key,
-            ParentId = source.Parent, HandbookParentId = category, HandbookPriceRoubles = price,
+            ParentId = parent, HandbookParentId = category, HandbookPriceRoubles = price,
             FleaPriceRoubles = price,
             Locales = new()
             {
