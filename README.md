@@ -4,6 +4,10 @@ Adds the Colt C7 LSW light machine gun to SPT 4.1.6. Peacekeeper sells the compl
 
 Extract the release ZIP into the SPT game directory. The package includes the AR Receiver Visuals client plugin. WTT Content Backport is optional. Its M16A1 Type 7 stock is used when available, with the Magpul PRS GEN3 as the fallback.
 
+## Credits
+
+Created by Hawks and viniHNS. viniHNS produced the C7 automatic gunfire audio.
+
 ## Source
 
 The server project targets .NET 10. Set the MSBuild property `SptRuntime` to the SPT_Runtime directory. The client project in `Build/ReceiverVisual` targets .NET Framework 4.7.2 and takes the game directory through `SptRoot`. The asset tools use Blender, Unity, UnityPy and a local game installation. Original game assets and the artist's source model retain their respective rights.
