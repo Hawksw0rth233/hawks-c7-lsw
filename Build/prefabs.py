@@ -6,7 +6,6 @@ from zlib import crc32
 from assembly import *
 from audio import AUDIO,AUDIO_CAB,BLEND,BODY,SILENCED,pointer
 from native_finish import add_asset, material_name
-from receiver_visuals import bind_bundle
 
 STAGE=ROOT/"Staging"
 OUT=STAGE/"bundles"
@@ -370,9 +369,6 @@ def build_part(key,mesh_file):
     dependencies=write_prefab(prefab,destination,new_cab,[*refs,*added,*new_audio],
                               mesh_cab,new_audio,old_audio)
     assert binding,key
-    if key=="lower":
-        target=OUT/destination
-        bind_bundle(target,target,ROOT/"Build/ReceiverVisual/receiver-behaviour-template.bundle")
     check=UnityPy.load(str(OUT/destination))
     mesh_file_id=0 if key in ("front","tube") else file_id
     count=sum(1 for obj in check.objects if obj.type.name=="MeshFilter" and obj.read_typetree()["m_Mesh"]["m_FileID"]==mesh_file_id)
