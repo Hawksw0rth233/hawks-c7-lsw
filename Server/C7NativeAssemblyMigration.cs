@@ -77,8 +77,8 @@ public sealed class C7NativeAssemblyMigration : AbstractProfileMigration
             if (array.OfType<JsonObject>().Any(item => item.ContainsKey("_id") && item.ContainsKey("_tpl")))
                 yield return array;
             foreach (var child in array.OfType<JsonNode>())
-            foreach (var items in ItemCollections(child))
-                yield return items;
+                foreach (var items in ItemCollections(child))
+                    yield return items;
         }
         else if (node is JsonObject obj)
         {

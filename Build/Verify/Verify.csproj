@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <SptRuntime>E:/SPT 4.1.6/SPT_Runtime</SptRuntime>
+    <SptRuntime>E:/SPT 5.0.0/SPT_Runtime</SptRuntime>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

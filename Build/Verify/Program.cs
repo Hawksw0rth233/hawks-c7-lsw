@@ -16,11 +16,10 @@ using SPTarkov.Server.Core.Utils.Cloners;
 using SPTarkov.Server.Core.Utils.Json;
 using Path = System.IO.Path;
 
-const string runtime = "E:/SPT 4.1.6/SPT_Runtime";
+const string runtime = "E:/SPT 5.0.0/SPT_Runtime";
 const string donor = "5447a9cd4bdc2dbd208b4567";
 const string peacekeeper = "5935c25fb3acc3127c3d8cd9";
 const string type7 = "68a63bc422b1e0bd360afe61";
-const string fallbackStock = "5d44069ca4b9361ebd26fc37";
 const string a2Tube = "5a33ca0fc4a282000d72292f";
 var staging = Path.GetFullPath(args[0]);
 AssemblyLoadContext.Default.Resolving += (context, name) =>
@@ -50,7 +49,7 @@ var types = typeof(BotTable).GetProperty("Types")!;
 var botMap = (System.Collections.IDictionary)Activator.CreateInstance(types.PropertyType)!;
 var read = typeof(JsonUtil).GetMethods().Single(method => method.Name == "DeserializeFromFile" &&
     method.GetParameters().Length == 1 && method.IsGenericMethodDefinition);
-foreach (var name in new[] { "bear", "usec", "assault" })
+foreach (var name in new[] { "pmcbear", "pmcusec", "assault" })
 {
     var botFile = Path.Combine(runtime, "SPT_Data/database/bots/types", name + ".json");
     botMap.Add(name, read.MakeGenericMethod(types.PropertyType.GenericTypeArguments[1]).Invoke(json, [botFile]));
@@ -58,27 +57,6 @@ foreach (var name in new[] { "bear", "usec", "assault" })
 WriteProperty(bots, "Types", botMap);
 var locales = new LocaleTable { Global = [], Menu = [], Languages = [] };
 var service = new CustomItemService(Log<CustomItemService>(), templates, locales, bots, items, null!, baseClass, cache, cloner);
-bool withBackport = !args.Contains("--without-content-backport");
-if (withBackport)
-{
-    var stockCatalog = Path.Combine(runtime, "user/mods/WTT-ContentBackport/db/CustomItems/Stock_config.json");
-    using var catalog = System.Text.Json.JsonDocument.Parse(File.ReadAllText(stockCatalog));
-    var stockData = catalog.RootElement.GetProperty(type7);
-    var stockPrefab = stockData.GetProperty("overrideProperties").GetProperty("Prefab").GetProperty("path").GetString()!;
-    var donorStock = templates.Items[fallbackStock];
-    var donorHandbook = templates.Handbook.Items.Single(entry => entry.Id == fallbackStock);
-    var result = service.CreateItemFromClone(new NewItemFromCloneDetails
-    {
-        ItemTplToClone = fallbackStock, NewId = type7, NewItemName = "wtt_type_7",
-        ParentId = donorStock.Parent, HandbookParentId = donorHandbook.ParentId!,
-        HandbookPriceRoubles = stockData.GetProperty("handbookPriceRoubles").GetDouble(),
-        FleaPriceRoubles = stockData.GetProperty("fleaPriceRoubles").GetDouble(),
-        Locales = new(),
-    });
-    Require(result.Success, "Type 7 stock fixture failed to register");
-    var props = templates.Items[type7].Properties!;
-    props.Prefab = props.Prefab! with { Path = stockPrefab };
-}
 var globals = Read<GlobalTable>("globals.json");
 var masteryBefore = globals.Configuration.Mastering.ToDictionary(group => group.Name,
     group => (Templates: group.Templates.ToArray(), group.Level2, group.Level3));
@@ -219,10 +197,10 @@ Require(templates.Items[tube.Template].Properties!.Prefab!.Path == "hawks_c7_lsw
 Require(templates.Items[tube.Template].Properties!.Recoil == -15 &&
     templates.Items[a2Tube].Properties!.Recoil == -1, "Incorrect hydraulic tube recoil modifier");
 var stock = preset.Items.Single(i => i.ParentId == tube.Id.ToString() && i.SlotId == "mod_stock");
-Require(stock.Template == (withBackport ? type7 : fallbackStock), "Incorrect default stock");
+Require(stock.Template == type7, "Incorrect default stock");
 var externalParts = preset.Items.Where(item => !created.Contains(item.Template) &&
     (!originalItems.Contains(item.Template) || item.Template == type7)).Select(item => item.Template).ToArray();
-Require(externalParts.SequenceEqual(withBackport ? [(MongoId)type7] : []), "Unexpected external items in factory build");
+Require(externalParts.SequenceEqual([(MongoId)type7]), "Unexpected external items in factory build");
 var retiredStock = (MongoId)modType.GetMethod("PartId", BindingFlags.NonPublic | BindingFlags.Static)!
     .Invoke(null, ["stock"])!;
 Require(!templates.Items.ContainsKey(retiredStock) && !assort.Items.Any(item => item.Template == retiredStock),

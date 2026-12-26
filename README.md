@@ -1,8 +1,8 @@
 # Hawks's C7 LSW
 
-Adds the Colt C7 LSW light machine gun to SPT 4.1.6. Peacekeeper sells the complete weapon and its nine detachable C7 parts at loyalty level 3. The factory preset pairs a heavy 20-inch barrel with a folding bipod, a hydraulic buffer tube and a 100-round drum. The original M4 front sight gas block accepts the C7 tactical rail clamp.
+Adds the Colt C7 LSW light machine gun to SPT 5.0.0. Peacekeeper sells the complete weapon and its nine detachable C7 parts at loyalty level 3. The factory preset pairs a heavy 20-inch barrel with a folding bipod, a hydraulic buffer tube and a 100-round drum. The original M4 front sight gas block accepts the C7 tactical rail clamp.
 
-Extract the release ZIP into the SPT game directory. WTT Content Backport is optional. Its M16A1 Type 7 stock is used when available, with the Magpul PRS GEN3 as the fallback.
+Extract the release ZIP into the SPT game directory. The factory preset uses the M16A1 Type 7 stock included with SPT 5.0.0. For SPT 4.1.6, use release v0.1.4.
 
 ## Credits
 

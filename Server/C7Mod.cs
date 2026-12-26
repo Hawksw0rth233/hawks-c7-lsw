@@ -131,8 +131,12 @@ public sealed class C7Mod(CustomItemService customItems, TemplateTable templates
         var root = IdFor("preset/root");
         globals.ItemPresets[preset] = new Preset
         {
-            Id = preset, Type = "Preset", Name = "C7 LSW", Encyclopedia = PartId("lower"),
-            Parent = root, ChangeWeaponName = false,
+            Id = preset,
+            Type = "Preset",
+            Name = "C7 LSW",
+            Encyclopedia = PartId("lower"),
+            Parent = root,
+            ChangeWeaponName = false,
             Items = [new() { Id = root, Template = PartId("lower") }, .. Assemble(root, "preset")],
         };
 
@@ -154,8 +158,12 @@ public sealed class C7Mod(CustomItemService customItems, TemplateTable templates
         }
         var result = customItems.CreateItemFromClone(new NewItemFromCloneDetails
         {
-            ItemTplToClone = part.Donor, NewId = part.Id, NewItemName = "hawks_c7_lsw_" + part.Key,
-            ParentId = parent, HandbookParentId = category, HandbookPriceRoubles = price,
+            ItemTplToClone = part.Donor,
+            NewId = part.Id,
+            NewItemName = "hawks_c7_lsw_" + part.Key,
+            ParentId = parent,
+            HandbookParentId = category,
+            HandbookPriceRoubles = price,
             FleaPriceRoubles = price,
             Locales = new()
             {
@@ -277,7 +285,9 @@ public sealed class C7Mod(CustomItemService customItems, TemplateTable templates
         var old = SlotFor(donor, name);
         return old with
         {
-            Id = IdFor(owner + "/slot/" + (nameOverride ?? name)), Parent = owner, Name = nameOverride ?? name,
+            Id = IdFor(owner + "/slot/" + (nameOverride ?? name)),
+            Parent = owner,
+            Name = nameOverride ?? name,
             Properties = old.Properties! with
             {
                 Filters = old.Properties.Filters!.Select(filter => filter with
@@ -291,8 +301,12 @@ public sealed class C7Mod(CustomItemService customItems, TemplateTable templates
 
     private static Slot NewSlot(MongoId owner, string name, MongoId allowed) => new()
     {
-        Id = IdFor(owner + "/slot/" + name), Parent = owner, Name = name, Required = false,
-        Prototype = "55d30c4c4bdc2db4468b457e", MergeSlotWithChildren = false,
+        Id = IdFor(owner + "/slot/" + name),
+        Parent = owner,
+        Name = name,
+        Required = false,
+        Prototype = "55d30c4c4bdc2db4468b457e",
+        MergeSlotWithChildren = false,
         Properties = new() { Filters = [new() { Shift = 0, Filter = [allowed] }] },
     };
 
@@ -306,7 +320,10 @@ public sealed class C7Mod(CustomItemService customItems, TemplateTable templates
             var price = Handbook(part.Id).Price;
             assort.Items.Add(new Item
             {
-                Id = id, Template = part.Id, ParentId = "hideout", SlotId = "hideout",
+                Id = id,
+                Template = part.Id,
+                ParentId = "hideout",
+                SlotId = "hideout",
                 Upd = new() { UnlimitedCount = true, StackObjectsCount = 999_999 },
             });
             if (part.Key == "lower")
